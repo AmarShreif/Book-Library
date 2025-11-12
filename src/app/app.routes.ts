@@ -1,21 +1,48 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './components/home/home.component';
-import { AllbookComponent } from './components/allbook/allbook.component';
-import { AuthorsComponent } from './components/authors/authors.component';
-import { CollectionsComponent } from './components/collections/collections.component';
-import { NotfondComponent } from './components/notfond/notfond.component';
-import { DetailsComponent } from './components/details/details.component';
-import { AuthorsBookComponent } from './components/authors-book/authors-book.component';
-import { DetailsBookComponent } from './details-book/details-book.component';
+
 
 export const routes: Routes = [
-{path:'',redirectTo:'Home',pathMatch:'full'},
-{path:'Home',component:HomeComponent,title:'Home'},
-{path:'all Book',component:AllbookComponent,title:'AllBook'},
-{path:'Authors',component:AuthorsComponent,title:'Authors'},
-{path:'Collections',component:CollectionsComponent,title:'Collections'},
-{path:'Details/:id',component:DetailsComponent,title:'Details'},
-{path:'authorsBook/:id',component:AuthorsBookComponent,title:'Authors Book'},
-{path:'detailsBook/:id',component:DetailsBookComponent,title:'DetailsBook'},
-{path:'**',component:NotfondComponent,title:'NotFond'}
+  { path: '', redirectTo: 'Home', pathMatch: 'full' },
+
+  // كل صفحة تستخدم loadComponent
+  { 
+    path: 'Home', 
+    loadComponent: () => import('./components/home/home.component').then(m => m.HomeComponent), 
+    title: 'Home' 
+  },
+  { 
+    path: 'all Book', 
+    loadComponent: () => import('./components/allbook/allbook.component').then(m => m.AllbookComponent), 
+    title: 'AllBook' 
+  },
+  { 
+    path: 'Authors', 
+    loadComponent: () => import('./components/authors/authors.component').then(m => m.AuthorsComponent), 
+    title: 'Authors' 
+  },
+  { 
+    path: 'Collections', 
+    loadComponent: () => import('./components/collections/collections.component').then(m => m.CollectionsComponent), 
+    title: 'Collections' 
+  },
+  { 
+    path: 'Details/:id', 
+    loadComponent: () => import('./components/details/details.component').then(m => m.DetailsComponent), 
+    title: 'Details' 
+  },
+  { 
+    path: 'authorsBook/:id', 
+    loadComponent: () => import('./components/authors-book/authors-book.component').then(m => m.AuthorsBookComponent), 
+    title: 'Authors Book' 
+  },
+  { 
+    path: 'detailsBook/:id', 
+    loadComponent: () => import('./components/details/details.component').then(m => m.DetailsComponent), 
+    title: 'DetailsBook' 
+  },
+  { 
+    path: '**', 
+    loadComponent: () => import('./components/notfond/notfond.component').then(m => m.NotfondComponent), 
+    title: 'NotFond' 
+  }
 ];
